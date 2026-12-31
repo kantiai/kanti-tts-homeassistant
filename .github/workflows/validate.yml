@@ -23,6 +23,5 @@ jobs:
         run: |
           python tests/component_requirements.py tts > needs.txt
           cat needs.txt
-          pip install -r needs.txt -c "$(python -c 'import homeassistant,pathlib;print(pathlib.Path(homeassistant.__file__).parent/"package_constraints.txt")')"
-      - run: pip uninstall -y habluetooth  # only for its test fixture, which does not match this version
+          pip install -r needs.txt habluetooth -c "$(python -c 'import homeassistant,pathlib;print(pathlib.Path(homeassistant.__file__).parent/"package_constraints.txt")')"
       - run: python -m pytest -q -o asyncio_mode=auto tests
