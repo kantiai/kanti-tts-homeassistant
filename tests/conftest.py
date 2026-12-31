@@ -1,3 +1,4 @@
+import custom_components  # noqa: F401  (this repository, before the test folder of the plugin)
 import pytest
 
 
