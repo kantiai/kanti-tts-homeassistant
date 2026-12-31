@@ -20,5 +20,9 @@ jobs:
         with: {python-version: '3.14'}
       - run: pip install pytest-homeassistant-custom-component kanti-tts==1.0.1
       - name: Install what the tts component of Home Assistant needs
-        run: python tests/component_requirements.py tts > needs.txt && cat needs.txt && pip install -r needs.txt
+        run: |
+          python tests/component_requirements.py tts > needs.txt
+          cat needs.txt
+          pip install -r needs.txt -c "$(python -c 'import homeassistant,pathlib;print(pathlib.Path(homeassistant.__file__).parent/"package_constraints.txt")')"
+      - run: pip uninstall -y habluetooth  # only for its test fixture, which does not match this version
       - run: python -m pytest -q -o asyncio_mode=auto tests
