@@ -1,0 +1,13 @@
+{
+  "domain": "kanti_tts",
+  "name": "Kanti TTS",
+  "codeowners": ["@kantiai"],
+  "config_flow": true,
+  "documentation": "https://github.com/kantiai/kanti-tts-homeassistant",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/kantiai/kanti-tts-homeassistant/issues",
+  "requirements": ["kanti-tts==1.0.1"],
+  "single_config_entry": true,
+  "version": "1.0.1"
+}
