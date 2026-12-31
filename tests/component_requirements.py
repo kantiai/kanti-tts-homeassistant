@@ -15,5 +15,5 @@ while todo:
     seen.add(name)
     m = json.loads((root / name / "manifest.json").read_text())
     needs |= set(m.get("requirements", []))
-    todo += m.get("dependencies", []) + m.get("after_dependencies", [])
+    todo += m.get("dependencies", [])
 print("\n".join(sorted(needs)))
