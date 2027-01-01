@@ -5,14 +5,19 @@ from typing import Any
 
 import kanti_tts
 
-from homeassistant.components.tts import TextToSpeechEntity, TtsAudioType, Voice
+from homeassistant.components.tts import (
+    ATTR_VOICE,
+    TextToSpeechEntity,
+    TtsAudioType,
+    Voice,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN, NAME
+from .const import ATTR_SPEED, DOMAIN, NAME, VOICE
 
 
 async def async_setup_entry(
@@ -30,6 +35,7 @@ class KantiEntity(TextToSpeechEntity):
     _attr_name = NAME
     _attr_default_language = "en-US"
     _attr_supported_languages = ["en", "en-US"]
+    _attr_supported_options = [ATTR_VOICE, ATTR_SPEED]
 
     def __init__(self, entry: ConfigEntry) -> None:
         """Set the names."""
@@ -46,15 +52,23 @@ class KantiEntity(TextToSpeechEntity):
     @callback
     def async_get_supported_voices(self, language: str) -> list[Voice] | None:
         """Return the one voice."""
-        return [Voice("kanti-tiny", "Kanti Tiny")]
+        return [Voice(VOICE, "Kanti Tiny")]
 
     def get_tts_audio(
         self, message: str, language: str, options: dict[str, Any]
     ) -> TtsAudioType:
         """Make a 24 kHz WAV. Home Assistant runs this in a worker thread."""
+        if (voice := options.get(ATTR_VOICE) or VOICE) != VOICE:
+            raise HomeAssistantError(f"Kanti has no voice {voice}, only {VOICE}")
+        try:
+            speed = float(options.get(ATTR_SPEED, 1))
+        except (TypeError, ValueError):
+            speed = 0.0
+        if not 0.5 <= speed <= 2:
+            raise HomeAssistantError("The speed is a number from 0.5 to 2")
         out = BytesIO()
         try:
-            kanti_tts.write_wav(out, message)
+            kanti_tts.write_wav(out, message, speed=speed)
         except kanti_tts.KantiError as err:
             raise HomeAssistantError(f"Kanti could not say this text: {err}") from err
         return "wav", out.getvalue()

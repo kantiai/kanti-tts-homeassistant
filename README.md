@@ -1,6 +1,6 @@
 # Kanti TTS for Home Assistant
 
-**A small English voice that speaks offline, 254 KB.** Text to speech (TTS) for Assist, timers, doorbells and announcements that stays in your home. No cloud, no account, no API key and no extra server.
+**A small English voice that speaks offline.** Text to speech (TTS) for Assist, timers, doorbells and announcements that stays in your home. No cloud, no account, no API key and no extra server.
 
 [![Type a sentence and hear it made in your browser](https://raw.githubusercontent.com/kantiai/kanti-tts/main/assets/card.png)](https://kantiai.com/?utm_source=home-assistant&utm_medium=listing)
 
@@ -28,6 +28,15 @@ data:
   media_player_entity_id: media_player.kitchen
   message: Your coffee is ready.
 ```
+
+To speak slower or faster, add `options` with a `speed` from 0.5 to 2. The normal speed is 1.
+
+```yaml
+  options:
+    speed: 0.8
+```
+
+Long messages are spoken to the end.
 
 It makes 24 kHz mono WAV speech on the machine that runs Home Assistant, on Intel, AMD and 64-bit Arm, such as a Raspberry Pi 4 or 5. The voice speaks English.
 

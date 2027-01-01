@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Add Kanti TTS",
-        "description": "A small English voice that speaks offline, 254 KB. There is nothing to fill in: no account and no API key."
+        "description": "A small English voice that speaks offline. There is nothing to fill in: no account and no API key."
       }
     },
     "abort": {

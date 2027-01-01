@@ -7,7 +7,7 @@
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/kantiai/kanti-tts-homeassistant/issues",
-  "requirements": ["kanti-tts==1.0.1"],
+  "requirements": ["kanti-tts==1.0.2"],
   "single_config_entry": true,
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
